@@ -1,0 +1,16 @@
+{
+  "name": "Lua Lab Mobile",
+  "short_name": "Lua Lab",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080b10",
+  "theme_color": "#080b10",
+  "icons": [
+    {
+      "src": "/lua-lab-logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
