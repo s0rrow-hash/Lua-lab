@@ -1,0 +1,33 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lua-lab-mobile/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - id: cap
+        run: |
+          M=$(node -p "require('./node_modules/@capacitor/core/package.json').version.split('.')[0]")
+          echo "major=$M" >> $GITHUB_OUTPUT
+          echo "java=$([ $M -ge 7 ] && echo 21 || echo 17)" >> $GITHUB_OUTPUT
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ steps.cap.outputs.java }}
+      - run: npm install @capacitor/android@${{ steps.cap.outputs.major }}
+      - run: npm run build
+      - run: npx cap add android
+      - run: npx cap sync android
+      - run: chmod +x gradlew && ./gradlew assembleDebug
+        working-directory: lua-lab-mobile/frontend/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lua-lab-apk
+          path: lua-lab-mobile/frontend/android/app/build/outputs/apk/debug/app-debug.apk
