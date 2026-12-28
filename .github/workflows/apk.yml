@@ -21,7 +21,8 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ steps.cap.outputs.java }}
-      - run: npm install @capacitor/android@${{ steps.cap.outputs.major }}
+      - run: npm install @capacitor/android@${{ steps.cap.outputs.major }} @capacitor/cli@${{ steps.cap.outputs.major }}
+      - run: ls capacitor.config.* || npx cap init "Lua Lab" com.lualab.app --web-dir dist
       - run: npm run build
       - run: npx cap add android
       - run: npx cap sync android
@@ -31,5 +32,3 @@ jobs:
         with:
           name: lua-lab-apk
           path: lua-lab-mobile/frontend/android/app/build/outputs/apk/debug/app-debug.apk
-      - run: npm install @capacitor/android@${{ steps.cap.outputs.major }} @capacitor/cli@${{ steps.cap.outputs.major }}
-      - run: ls capacitor.config.* || npx cap init "Lua Lab" com.lualab.app --web-dir dist
